@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://appfullhouse.com/sitemap.xml
