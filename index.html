@@ -62,16 +62,22 @@ h1 em{font-style:normal;color:var(--yel)}
 .chap:first-child{padding-top:6vh}
 .rail{position:relative}
 .sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-.stage{container-type:inline-size;position:relative;width:min(100%,500px,66vh);aspect-ratio:1/1.1}
+.stage{isolation:isolate;container-type:inline-size;position:relative;width:min(100%,500px,66vh);aspect-ratio:1/1.1}
 .stage *{box-sizing:border-box}
-.roof{position:absolute;left:0;top:0;width:100%;height:17%}
+.roof{position:absolute;left:0;top:0;width:100%;height:17%;overflow:visible;z-index:2}
 .body{position:absolute;left:4%;right:4%;top:15%;bottom:16%;background:var(--red);border:1cqw solid var(--ink);border-radius:2cqw 2cqw 3cqw 3cqw;box-shadow:0 2cqw 0 rgba(0,0,0,.35)}
 .rm{position:absolute;border:.9cqw solid var(--ink);border-radius:2cqw;background:#FFF4D6}
-.rm.a{left:6%;top:17%;width:42%;height:33%}.rm.b{left:52%;top:17%;width:42%;height:33%}
+.rm.a{left:6%;top:21%;width:42%;height:29%}.rm.b{left:52%;top:21%;width:42%;height:29%}
 .rm.lob{left:6%;top:53%;width:88%;height:28%;background:#2A0F1A}
+.stage::before{content:"";position:absolute;inset:-12% -14%;background:radial-gradient(closest-side,rgba(250,3,80,.30),transparent);z-index:-1}
+.rm.a::after,.rm.b::after,.rm.lob::after{content:"";position:absolute;left:0;right:0;bottom:0;height:15%;background:rgba(10,10,10,.12);border-radius:0 0 1.2cqw 1.2cqw}
+.rm.lob::after{background:rgba(255,255,255,.07)}
+.mat{position:absolute;left:43%;width:14%;top:85.2%;height:2.2%;background:var(--red);border:.6cqw solid var(--ink);border-radius:1cqw;z-index:1}
+.lamp{position:absolute;width:3.2cqw;height:3.2cqw;background:var(--yel);border:.7cqw solid var(--ink);border-radius:50%;top:66%;z-index:1;box-shadow:0 0 4cqw 1.4cqw rgba(255,212,0,.45)}
 .rl{position:absolute;left:3cqw;top:0;transform:translateY(-55%);background:var(--ink);color:#fff;font-weight:800;font-size:2.7cqw;padding:.4cqw 2cqw;border-radius:99px;white-space:nowrap}
 .rl.y{background:var(--yel);color:var(--ink)}
 .door{position:absolute;left:44%;width:12%;top:71.5%;height:12.5%;background:var(--yel);border:.9cqw solid var(--ink);border-radius:4cqw 4cqw 0 0;z-index:1}
+.door::before{content:"";position:absolute;left:22%;right:22%;top:16%;height:26%;background:#FFF4D6;border:.6cqw solid var(--ink);border-radius:2cqw 2cqw 0 0}
 .door::after{content:"";position:absolute;right:15%;top:55%;width:12%;aspect-ratio:1;background:var(--ink);border-radius:50%}
 .dr{position:absolute;bottom:-.9cqw;width:9%;height:9cqw;background:var(--yel);border:.7cqw solid var(--ink);border-radius:2cqw 2cqw 0 0;transform:translateX(-50%)}
 .street{position:absolute;left:0;right:0;bottom:0;height:16%;background:repeating-linear-gradient(90deg,#fff 0 6cqw,transparent 6cqw 12cqw) center 70%/100% .8cqw no-repeat,#241017;border-radius:3cqw}
@@ -83,13 +89,13 @@ h1 em{font-style:normal;color:var(--yel)}
 .you{--c:var(--yel)}.sara{--c:#fff}.omar{--c:#FF5C8A}.lina{--c:var(--red)}.yousef{--c:var(--yel)}.noor{--c:#C9BFC3}
 .you b{background:var(--yel);color:var(--ink)}
 /* positions per step (centre of avatar, % of stage) */
-.you{left:50%;top:93%}.sara{left:20%;top:30%}.yousef{left:36%;top:30%}.omar{left:26%;top:65%}.lina{left:74%;top:65%}.noor{left:16%;top:93%;opacity:0;filter:grayscale(1)}.noor u{background:#8c8085}
+.you{left:50%;top:93%}.sara{left:20%;top:33%}.yousef{left:36%;top:33%}.omar{left:26%;top:65%}.lina{left:74%;top:65%}.noor{left:16%;top:93%;opacity:0;filter:grayscale(1)}.noor u{background:#8c8085}
 .stage[data-step="2"] .you,.stage[data-step="3"] .you{left:50%;top:64%}
 .stage[data-step="2"] .noor,.stage[data-step="3"] .noor,.stage[data-step="4"] .noor,.stage[data-step="5"] .noor{opacity:1}
-.stage[data-step="4"] .you,.stage[data-step="5"] .you{left:60%;top:27%}
-.stage[data-step="4"] .lina,.stage[data-step="5"] .lina{left:73%;top:27%}
-.stage[data-step="5"] .omar{left:86%;top:27%}
-.stage[data-step="5"] .noor{left:66%;top:43%;filter:none}.stage[data-step="5"] .noor u{background:#2EE08A}
+.stage[data-step="4"] .you,.stage[data-step="5"] .you{left:60%;top:30%}
+.stage[data-step="4"] .lina,.stage[data-step="5"] .lina{left:73%;top:30%}
+.stage[data-step="5"] .omar{left:86%;top:30%}
+.stage[data-step="5"] .noor{left:66%;top:44%;filter:none}.stage[data-step="5"] .noor u{background:#2EE08A}
 .stage[data-step="4"] .noor{filter:grayscale(.6)}
 .stage[data-step="6"] .av,.stage[data-step="6"] .rl{opacity:0}
 .stage[data-step="5"] .noor{--c:#fff}
@@ -98,7 +104,7 @@ h1 em{font-style:normal;color:var(--yel)}
 .bub.y{background:var(--yel)}.bub.p{background:#FF5C8A}
 .stage[data-step="1"] .s1,.stage[data-step="2"] .s2,.stage[data-step="3"] .s3,.stage[data-step="4"] .s4,.stage[data-step="5"] .s5{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .s1{left:78%;top:90%}.s2{left:50%;top:55%}
-.s3.i{left:72%;top:55%}.s3.j{left:28%;top:22%}.s3.k{left:27%;top:55%}
+.s3{font-size:3cqw}.s3.i{left:74%;top:55.5%}.s3.j{left:38%;top:23.5%}.s3.k{left:38%;top:55.5%}
 .s4{left:50%;top:88%;width:56%;white-space:normal;background:#fff;text-align:left;display:flex;gap:2cqw;align-items:center;font-size:3cqw}
 .s4 span{flex:none;width:6cqw;aspect-ratio:1;background:var(--red);border-radius:1.6cqw;border:.6cqw solid var(--ink);display:grid;place-items:center}.s4 span i{display:block;width:2.4cqw;height:2.4cqw;background:var(--yel);border-radius:50%}
 .s5{left:50%;top:63%}
@@ -137,7 +143,7 @@ input[type=email]{flex:1 1 260px;font:600 18px Rubik,sans-serif;padding:15px 22p
 .launch{display:inline-block;font-weight:800;font-size:22px;background:var(--ink);color:var(--yel);padding:14px 30px;border-radius:999px}
 details{border-bottom:3px solid var(--ink);padding:18px 0}summary{cursor:pointer;font-weight:800;font-size:21px;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";font-size:26px;line-height:1}details[open] summary::after{content:"–"}
 details p{margin:10px 0 0;font-size:17px;max-width:42em}.faq{max-width:780px}
-footer{background:var(--ink);color:#fff;padding:36px 0}footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}footer .brand{font-size:22px}footer .brand .mk{width:38px}footer small{color:#c9bfc3;font-size:14px}
+footer{background:var(--ink);color:#fff;padding:36px 0}footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}footer .brand{font-size:22px}footer .brand .mk{width:38px}footer .fnote{display:flex;gap:10px 28px;flex-wrap:wrap;font-weight:600;font-size:16px}footer .fnote p{margin:0}footer .fnote a{color:var(--yel);text-underline-offset:3px}footer small{color:#c9bfc3;font-size:14px}
 @media(max-width:900px){.hero .grid{grid-template-columns:1fr;padding-bottom:64px}.phone-wrap{order:2}.steps,.feat{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.confetti i:nth-child(1),.confetti i:nth-child(3){display:none}section{padding:60px 0}.steps,.feat{grid-template-columns:1fr}.lead{font-size:19px}.soon{display:none}}
 </style>
@@ -169,17 +175,22 @@ footer{background:var(--ink);color:#fff;padding:36px 0}footer .wrap{display:flex
  </div>
  <div class="rail"><div class="sticky">
   <div class="stage" data-step="1" role="img" aria-label="A cutaway of the Fullhouse house with friends in the hall and in rooms">
-   <svg class="roof" viewBox="0 0 100 17" preserveAspectRatio="none" aria-hidden="true"><polygon points="1.5,16 50,1.8 98.5,16" fill="#FFD400" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+   <svg class="roof" viewBox="0 0 100 18.7" aria-hidden="true">
+    <rect x="72.5" y="1.6" width="10" height="13" rx="1" fill="#FA0350" stroke="#0A0A0A" stroke-width="1.7"/><rect x="71" y=".6" width="13" height="3.6" rx="1" fill="#0A0A0A"/>
+    <polygon points="1.5,17.6 50,1.8 98.5,17.6" fill="#FFD400" stroke="#0A0A0A" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M15.6 13.2H84.4M27.9 9.2H72.1" stroke="#0A0A0A" stroke-opacity=".22" stroke-width=".9" stroke-dasharray="3.4 2.4" fill="none"/>
+    <circle cx="50" cy="12.2" r="3.7" fill="#FFF4D6" stroke="#0A0A0A" stroke-width="1.3"/><path d="M50 8.5v7.4M46.3 12.2h7.4" stroke="#0A0A0A" stroke-width=".8"/>
+   </svg>
    <div class="body"></div>
    <div class="rm a"><span class="rl">Sara's room</span><span class="dr" style="left:50%"></span></div>
    <div class="rm b"><span class="rl y">Your room</span></div>
    <div class="rm lob"><span class="rl">The hall</span></div>
    <div class="door"></div>
-   <div class="street"></div>
+   <div class="street"></div><div class="mat"></div>
    <div class="av sara"><i><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="34" cy="42" rx="6" ry="9" fill="#0A0A0A"/><ellipse cx="66" cy="42" rx="6" ry="9" fill="#0A0A0A"/><path d="M30 62 Q50 82 70 62" fill="none" stroke="#0A0A0A" stroke-width="7" stroke-linecap="round"/></svg></i><b>Sara</b><u></u></div><div class="av yousef"><i><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="34" cy="42" rx="6" ry="9" fill="#0A0A0A"/><ellipse cx="66" cy="42" rx="6" ry="9" fill="#0A0A0A"/><path d="M30 62 Q50 82 70 62" fill="none" stroke="#0A0A0A" stroke-width="7" stroke-linecap="round"/></svg></i><b>Yousef</b><u></u></div><div class="av omar"><i><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="34" cy="42" rx="6" ry="9" fill="#0A0A0A"/><ellipse cx="66" cy="42" rx="6" ry="9" fill="#0A0A0A"/><path d="M30 62 Q50 82 70 62" fill="none" stroke="#0A0A0A" stroke-width="7" stroke-linecap="round"/></svg></i><b>Omar</b><u></u></div><div class="av lina"><i><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="34" cy="42" rx="6" ry="9" fill="#0A0A0A"/><ellipse cx="66" cy="42" rx="6" ry="9" fill="#0A0A0A"/><path d="M30 62 Q50 82 70 62" fill="none" stroke="#0A0A0A" stroke-width="7" stroke-linecap="round"/></svg></i><b>Lina</b><u></u></div><div class="av noor"><i><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="34" cy="42" rx="6" ry="9" fill="#0A0A0A"/><ellipse cx="66" cy="42" rx="6" ry="9" fill="#0A0A0A"/><path d="M30 62 Q50 82 70 62" fill="none" stroke="#0A0A0A" stroke-width="7" stroke-linecap="round"/></svg></i><b>Noor</b><u></u></div><div class="av you"><i><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="34" cy="42" rx="6" ry="9" fill="#0A0A0A"/><ellipse cx="66" cy="42" rx="6" ry="9" fill="#0A0A0A"/><path d="M30 62 Q50 82 70 62" fill="none" stroke="#0A0A0A" stroke-width="7" stroke-linecap="round"/></svg></i><b>You</b><u></u></div>
    <div class="bub y s1">Come on in!</div>
    <div class="bub s2">3 friends are home</div>
-   <div class="bub p s3 i">Invite to your room</div><div class="bub s3 j">Join their room</div><div class="bub y s3 k">Knock knock!</div>
+   <div class="bub p s3 i">Invite to your room</div><div class="bub s3 j">Join in!</div><div class="bub y s3 k">Knock knock!</div>
    <div class="bub s4"><span><i></i></span><div><strong>Fullhouse</strong><br>Come to the house. You are invited to a room!</div></div>
    <div class="bub y s5 gm">Game time!</div>
    <div class="eight" aria-hidden="true"><em>8 / 8 in the room</em>
@@ -205,7 +216,8 @@ footer{background:var(--ink);color:#fff;padding:36px 0}footer .wrap{display:flex
  <details><summary>Which phones will it work on?</summary><p>iPhone and Android.</p></details>
 </div></section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#top"><svg viewBox="69.1 122.0 373.7 250.6" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="mk"><rect x="-39.0" y="-83.0" width="78" height="166" rx="39.0" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="36" transform="translate(152 280) rotate(-36)"/><rect x="-39.0" y="-83.0" width="78" height="166" rx="39.0" fill="#FFD400" stroke="#FFD400" stroke-width="0" transform="translate(152 280) rotate(-36)"/><rect x="-39.0" y="-83.0" width="78" height="166" rx="39.0" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="36" transform="translate(360 280) rotate(36)"/><rect x="-39.0" y="-83.0" width="78" height="166" rx="39.0" fill="#FFD400" stroke="#FFD400" stroke-width="0" transform="translate(360 280) rotate(36)"/><rect x="-39.0" y="-94.0" width="78" height="188" rx="39.0" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="36" transform="translate(256 234) rotate(0)"/><rect x="-39.0" y="-94.0" width="78" height="188" rx="39.0" fill="#FFD400" stroke="#FFD400" stroke-width="0" transform="translate(256 234) rotate(0)"/></svg><span>Fullhouse</span></a><small>© 2026 Fullhouse</small></div></footer>
+<footer><div class="wrap"><a class="brand" href="#top"><svg viewBox="69.1 122.0 373.7 250.6" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="mk"><rect x="-39.0" y="-83.0" width="78" height="166" rx="39.0" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="36" transform="translate(152 280) rotate(-36)"/><rect x="-39.0" y="-83.0" width="78" height="166" rx="39.0" fill="#FFD400" stroke="#FFD400" stroke-width="0" transform="translate(152 280) rotate(-36)"/><rect x="-39.0" y="-83.0" width="78" height="166" rx="39.0" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="36" transform="translate(360 280) rotate(36)"/><rect x="-39.0" y="-83.0" width="78" height="166" rx="39.0" fill="#FFD400" stroke="#FFD400" stroke-width="0" transform="translate(360 280) rotate(36)"/><rect x="-39.0" y="-94.0" width="78" height="188" rx="39.0" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="36" transform="translate(256 234) rotate(0)"/><rect x="-39.0" y="-94.0" width="78" height="188" rx="39.0" fill="#FFD400" stroke="#FFD400" stroke-width="0" transform="translate(256 234) rotate(0)"/></svg><span>Fullhouse</span></a>
+ <div class="fnote"><p>Innovated by <a href="https://mrsam.io">Mrsam</a></p><p><a href="https://appcasho.com">appcasho.com</a></p></div><small>© 2026 Fullhouse</small></div></footer>
 <script>
 (function(){
  var chaps=[].slice.call(document.querySelectorAll('.chap')),stage=document.querySelector('.stage'),dots=[].slice.call(document.querySelectorAll('.dots i')),cur=0,tick=false;
