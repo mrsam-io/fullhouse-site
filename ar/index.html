@@ -92,7 +92,7 @@ h1 em{font-style:normal;color:var(--yel)}
 .door::after{content:"";position:absolute;right:15%;top:55%;width:12%;aspect-ratio:1;background:var(--ink);border-radius:50%}
 .dr{position:absolute;bottom:-.9cqw;width:9%;height:9cqw;background:var(--yel);border:.7cqw solid var(--ink);border-radius:2cqw 2cqw 0 0;transform:translateX(-50%)}
 .street{position:absolute;left:0;right:0;bottom:0;height:16%;background:repeating-linear-gradient(90deg,#fff 0 6cqw,transparent 6cqw 12cqw) center 70%/100% .8cqw no-repeat,#241017;border-radius:3cqw}
-.av{position:absolute;width:12cqw;transform:translate(-50%,-50%);transition:left .9s cubic-bezier(.5,.1,.2,1),top .9s cubic-bezier(.5,.1,.2,1),opacity .5s,filter .5s;z-index:3}
+.av{position:absolute;width:12cqw;transform:translate(-50%,-50%);transition:left .9s cubic-bezier(.5,.1,.2,1),top .9s cubic-bezier(.5,.1,.2,1),opacity .5s;z-index:3}
 .av i{display:block;aspect-ratio:1;border-radius:50%;border:.8cqw solid var(--ink);background:var(--c,#fff);position:relative}
 .av i svg{display:block;width:100%;height:100%;padding:12%}
 .av b{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:.6cqw;font-size:2.7cqw;font-weight:700;background:rgba(10,10,10,.82);color:#fff;padding:.2cqw 1.6cqw;border-radius:99px;white-space:nowrap}
@@ -129,7 +129,8 @@ h1 em{font-style:normal;color:var(--yel)}
 .dots{display:flex;gap:10px}.dots i{width:12px;height:12px;border-radius:50%;background:#4a3540;transition:all .3s}.dots i.on{background:var(--yel);transform:scale(1.35)}
 @media (max-width:860px){
  .story .wrap{grid-template-columns:1fr;gap:0}
- .rail{order:-1;position:sticky;top:0;z-index:5;background:var(--night);padding:10px 0 4px;margin:0 -24px;box-shadow:0 14px 18px -8px var(--night)}
+ .rail{order:-1;position:sticky;top:0;z-index:5;background:var(--night);padding:10px 0 4px;margin:0 -24px;transform:translateZ(0);will-change:transform}
+ .rail::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--night),rgba(20,6,12,0));pointer-events:none}
  .sticky{position:static;height:auto;gap:8px}
  .stage{width:min(100%,43vh)}
  .chap{min-height:62vh;justify-content:flex-start;padding-top:3vh}
@@ -232,12 +233,18 @@ footer{background:var(--ink);color:#fff;padding:36px 0}footer .wrap{display:flex
  <div class="fnote"><p>جزء من <a href="https://kzarco.com/ar/">KZARCO</a></p><p>من ابتكار <a href="https://mrsam.io/ar/">مرسام</a></p><p><a href="https://appcasho.com/ar/">appcasho.com</a></p></div><small dir="ltr">© 2026 Fullhouse</small></div></footer>
 <script>
 (function(){
- var chaps=[].slice.call(document.querySelectorAll('.chap')),stage=document.querySelector('.stage'),dots=[].slice.call(document.querySelectorAll('.dots i')),cur=0,tick=false;
+ var chaps=[].slice.call(document.querySelectorAll('.chap')),stage=document.querySelector('.stage'),dots=[].slice.call(document.querySelectorAll('.dots i')),cur=0,tick=false,W=innerWidth,H=innerHeight,mids=[];
  if(!stage||!chaps.length)return;
  function set(n){if(n===cur)return;cur=n;stage.dataset.step=n;chaps.forEach(function(c,i){c.classList.toggle('on',i===n-1)});dots.forEach(function(d,i){d.classList.toggle('on',i===n-1)})}
- function run(){tick=false;var m=innerWidth<=860,line=innerHeight*(m?.78:.5),best=1,d=1e9;
-  chaps.forEach(function(c,i){var r=c.getBoundingClientRect(),y=Math.abs(r.top+Math.min(r.height,innerHeight*.5)/2-line);if(y<d){d=y;best=i+1}});set(best)}
- addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);run();
+ // measure once (not on every scroll frame) so scrolling never forces a layout
+ function measure(){mids=chaps.map(function(c){var r=c.getBoundingClientRect();return r.top+scrollY+Math.min(r.height,H*.5)/2})}
+ function run(){tick=false;var line=scrollY+H*(W<=860?.78:.5),best=cur||1,d=Math.abs(mids[best-1]-line);
+  mids.forEach(function(m,i){var y=Math.abs(m-line);if(y<d-30){d=y;best=i+1}});set(best)}
+ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
+ // phones fire resize when the address bar hides: only react when the width really changes
+ addEventListener('resize',function(){if(innerWidth!==W){W=innerWidth;H=innerHeight;measure();run()}});
+ addEventListener('load',function(){measure();run()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();run()});
+ measure();run();
 })();
 </script>
 <script src="/assets/config.js"></script>
