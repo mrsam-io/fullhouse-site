@@ -129,9 +129,11 @@ h1 em{font-style:normal;color:var(--yel)}
 .dots{display:flex;gap:10px}.dots i{width:12px;height:12px;border-radius:50%;background:#4a3540;transition:all .3s}.dots i.on{background:var(--yel);transform:scale(1.35)}
 @media (max-width:860px){
  .story .wrap{grid-template-columns:1fr;gap:0}
- .rail{order:-1;position:sticky;top:0;z-index:5;background:var(--night);padding:10px 0 4px;margin:0 -24px;transform:translateZ(0);will-change:transform}
- .rail::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--night),rgba(20,6,12,0));pointer-events:none}
- .sticky{position:static;height:auto;gap:8px}
+ .rail{order:-1;position:relative;z-index:5;margin:0 -24px}
+ .sticky{position:absolute;left:0;right:0;top:0;height:auto;gap:8px;background:var(--night);padding:10px 0 4px;transform:translateZ(0)}
+ .sticky::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--night),rgba(20,6,12,0));pointer-events:none}
+ .rail[data-s=pin] .sticky{position:fixed}
+ .rail[data-s=after] .sticky{top:var(--end)}
  .stage{width:min(100%,43vh)}
  .chap{min-height:62vh;justify-content:flex-start;padding-top:3vh}
  .chap:first-child{padding-top:3vh}
@@ -233,13 +235,16 @@ footer{background:var(--ink);color:#fff;padding:36px 0}footer .wrap{display:flex
  <div class="fnote"><p>Part of <a href="https://kzarco.com">KZARCO</a></p><p>Innovated by <a href="https://mrsam.io">Mrsam</a></p><p><a href="https://appcasho.com">appcasho.com</a></p></div><small>© 2026 Fullhouse</small></div></footer>
 <script>
 (function(){
- var chaps=[].slice.call(document.querySelectorAll('.chap')),stage=document.querySelector('.stage'),dots=[].slice.call(document.querySelectorAll('.dots i')),cur=0,tick=false,W=innerWidth,H=innerHeight,mids=[];
+ var chaps=[].slice.call(document.querySelectorAll('.chap')),stage=document.querySelector('.stage'),dots=[].slice.call(document.querySelectorAll('.dots i')),cur=0,tick=false,W=innerWidth,H=innerHeight,mids=[],rail=document.querySelector('.rail'),pinbox=document.querySelector('.sticky'),wrap=document.querySelector('.story .wrap'),railTop=0,endY=0;
  if(!stage||!chaps.length)return;
  function set(n){if(n===cur)return;cur=n;stage.dataset.step=n;chaps.forEach(function(c,i){c.classList.toggle('on',i===n-1)});dots.forEach(function(d,i){d.classList.toggle('on',i===n-1)})}
  // measure once (not on every scroll frame) so scrolling never forces a layout
- function measure(){mids=chaps.map(function(c){var r=c.getBoundingClientRect();return r.top+scrollY+Math.min(r.height,H*.5)/2})}
+ function measure(){mids=chaps.map(function(c){var r=c.getBoundingClientRect();return r.top+scrollY+Math.min(r.height,H*.5)/2});
+  // phones: the rail is a placeholder; the house inside is pinned with position:fixed between railTop and endY
+  if(W<=860){var rh=pinbox.offsetHeight;rail.style.height=rh+'px';railTop=rail.getBoundingClientRect().top+scrollY;endY=wrap.getBoundingClientRect().bottom+scrollY-rh;rail.style.setProperty('--end',(endY-railTop)+'px')}else{rail.style.height='';delete rail.dataset.s}}
  function run(){tick=false;var line=scrollY+H*(W<=860?.78:.5),best=cur||1,d=Math.abs(mids[best-1]-line);
-  mids.forEach(function(m,i){var y=Math.abs(m-line);if(y<d-30){d=y;best=i+1}});set(best)}
+  mids.forEach(function(m,i){var y=Math.abs(m-line);if(y<d-30){d=y;best=i+1}});set(best);
+  if(W<=860){var s=scrollY<railTop?'before':scrollY>endY?'after':'pin';if(rail.dataset.s!==s)rail.dataset.s=s}}
  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
  // phones fire resize when the address bar hides: only react when the width really changes
  addEventListener('resize',function(){if(innerWidth!==W){W=innerWidth;H=innerHeight;measure();run()}});
